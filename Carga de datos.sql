@@ -94,3 +94,30 @@ VALUES (1, "Lunes", "09:00", "10:00"), (3, "Martes", "11:00", "12:00"),
 INSERT INTO PlanEntrenamiento (Lunes, Martes, Miercoles, Jueves, Viernes, Idobjetivoentrenamiento)
 VALUES ("30-45 Cinta", "Sentadillas", "30-45 Bicicleta", "30-45 Cinta", "Zancadas", 1),
 ("Tren Superior", "Tren Inferior", "Tren Superior", "Tren Inferior", "Cuerpo Completo", 3);
+
+INSERT INTO Venta (Idsocio)
+VALUES (2), (4), (6), (8), (10), (1), (3), (5), (7), (9);
+
+INSERT INTO Proveedor (NombreNegocio, NombreProveedor, ApellidoProveedor, DNI, Direccion, Telefono, Correo)
+VALUES ("MaterialesDeportivos", "Pedro", "Perez", "34987654", "Calle 3", "3514786325","materialesdeportivos@mail.com"),
+("Deportes 11", "Pablo", "Gomez", "34987655", "Calle 4", "3514786322","deportes11@mail.com"),
+("InsumosDeportivos", "Renato", "Roldan", "34987656", "Calle 5", "3514786323","insumosdeportivos@mail.com");
+
+INSERT INTO DetalleVenta (Idventa, Idproducto, Idlocal, Descripcion, Precio, Cantidad)
+VALUES (1, 2, 3, "A", 95000, 5),
+(2, 7, 2, "B", 50000, 5),
+(3, 8, 1, "C", 13500, 3),
+(4, 10, 3, "D", 26000, 2),
+(5, 4, 2, "E", 30000, 2),
+(6, 5, 1, "F", 5000, 5);
+
+INSERT INTO Compra (Idproveedor)
+VALUES (1), (2), (3), (4), (1), (2);
+
+INSERT INTO DetalleCompra (Idcompra, Idproducto, Idlocal, Descripcion, Precio, Cantidad)
+VALUES (1, 2, 3, "A", 9000, 5),
+(2, 7, 2, "B", 3500, 5),
+(3, 8, 1, "C", 750, 3),
+(4, 10, 3, "D", 800, 2),
+(5, 4, 2, "E", 8200, 2),
+(6, 5, 1, "F", 999, 5);

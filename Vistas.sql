@@ -40,3 +40,15 @@ SELECT c.Descripcion AS Clase, z.Descripcion AS Espacio, z.Capacidad, suc.Nombre
 		ORDER BY Clase;
 
 SELECT * FROM vista_ClasesyCapacida;
+
+-- Mostrar la lista de productos vendidos, la cantidad vendida y precio de venta
+CREATE VIEW Vista_ProductosMasVendidos AS
+SELECT p.Idproducto, p.Descripcion AS "Producto", SUM(dv.Cantidad) AS "CantidadTotalVendida",
+ SUM(dv.Cantidad * dv.Precio) AS "TotalIngresos"
+	FROM Producto p
+		JOIN DetalleVenta dv ON p.Idproducto = dv.Idproducto
+		GROUP BY p.Idproducto, p.Descripcion
+		ORDER BY CantidadTotalVendida DESC;
+        
+SELECT * FROM Vista_ProductosMasVendidos;
+    
